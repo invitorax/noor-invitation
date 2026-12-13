@@ -354,11 +354,11 @@
      4. SCROLL UNROLL & CEREMONY REVEAL OBSERVERS
      ========================================================= */
   function observeScenes() {
-    const scenes = document.querySelectorAll(".ryc-card, .royale-date, .royale-ceremonies, .royale-outro");
+    const scenes = document.querySelectorAll(".ryc-card, .ryc-divider, .royale-date, .royale-ceremonies, .royale-outro");
     const observer = new IntersectionObserver(entries => {
       for (const {target,isIntersecting} of entries) {
         if (!isIntersecting) continue;
-        target.classList.add(target.matches(".ryc-card") ? "is-visible" : "is-present");
+        target.classList.add(target.matches(".ryc-card, .ryc-divider") ? "is-visible" : "is-present");
         observer.unobserve(target);
       }
     }, {rootMargin:"0px 0px -6% 0px"});

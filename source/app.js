@@ -354,7 +354,7 @@
     }, {rootMargin:"0px 0px -6% 0px"});
     scenes.forEach(scene => observer.observe(scene));
 
-    const duration = 7200;
+    const duration = 4200;
     const cards = [...document.querySelectorAll(".royale-scroll")].map(el => ({
       el, time:0, centered:false, inView:false, started:false
     }));

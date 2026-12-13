@@ -1,22 +1,12 @@
 (function () {
   const html = document.documentElement;
-  const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const motion = new EventTarget();
-  motion.matches = systemMotion.matches;
-  let motionChoice;
-  const motionButton = document.getElementById("ryMotionBtn");
+  motion.matches = false;
 
   function updateMotion() {
-    const reduced = motionChoice ?? systemMotion.matches;
-    const changed = motion.matches !== reduced;
-    motion.matches = reduced;
-    html.dataset.motion = reduced ? "reduced" : "full";
-    motionButton.setAttribute("aria-label", reduced ? "Play animations" : "Reduce motion");
-    motionButton.title = reduced ? "Play animations" : "Reduce motion";
-    motionButton.hidden = !reduced && !html.classList.contains("invitation-ready");
-    if (changed) motion.dispatchEvent(new Event("change"));
+    motion.matches = false;
+    html.dataset.motion = "full";
   }
-  systemMotion.addEventListener("change", updateMotion);
   updateMotion();
   const main = document.getElementById("ryMain");
 
@@ -33,6 +23,37 @@
     const ctx = layer.getContext("2d");
     if (!ctx) return;
     const plumage = new Image();
+    const whitePlumage = document.createElement("canvas");
+    let birdSource = plumage;
+    function buildWhitePlumage() {
+      if (!plumage.naturalWidth || !plumage.naturalHeight) return;
+      whitePlumage.width = plumage.naturalWidth;
+      whitePlumage.height = plumage.naturalHeight;
+      const wctx = whitePlumage.getContext("2d");
+      if (!wctx) return;
+      wctx.clearRect(0, 0, whitePlumage.width, whitePlumage.height);
+      wctx.drawImage(plumage, 0, 0);
+      try {
+        const img = wctx.getImageData(0, 0, whitePlumage.width, whitePlumage.height);
+        const d = img.data;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] === 0) continue;
+          const lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+          const shade = Math.round(234 + 21 * Math.min(1, lum * 1.45));
+          d[i] = shade;
+          d[i + 1] = shade;
+          d[i + 2] = Math.min(255, shade + 2);
+        }
+        wctx.putImageData(img, 0, 0);
+        birdSource = whitePlumage;
+      } catch (_) {
+        wctx.globalCompositeOperation = "source-in";
+        wctx.fillStyle = "#ffffff";
+        wctx.fillRect(0, 0, whitePlumage.width, whitePlumage.height);
+        wctx.globalCompositeOperation = "source-over";
+        birdSource = whitePlumage;
+      }
+    }
     const wingSections = [-24,116,258,432];
 
     // Persistent individuals keep their own depth, timing, and place in the flock.
@@ -83,7 +104,7 @@
       const scale = bird.size * liveDepth / 860;
       const heave = still ? 0 : .023 * bird.size * Math.sin(phase - .6);
       ctx.save();
-      ctx.globalAlpha = .74 + .25*bird.depth;
+      ctx.globalAlpha = .92 + .08*bird.depth;
       ctx.translate(bird.x, bird.y+heave);
       ctx.rotate(still ? 0 : bird.pitch);
       ctx.scale(scale,scale);
@@ -112,7 +133,7 @@
           ctx.transform(forwardX,forwardY,axisX,axisY,originX,originY);
           // The source contains a small overlap at both wing joints.
           const extra = j===2 ? 0 : .95;
-          ctx.drawImage(plumage,far ? 204 : 0,(lo+24)/2,200,(hi-lo+extra)/2,
+          ctx.drawImage(birdSource,far ? 204 : 0,(lo+24)/2,200,(hi-lo+extra)/2,
             -208,0,400,hi-lo+extra);
           ctx.restore();
           along += dx*(hi-lo);
@@ -125,7 +146,7 @@
       ctx.save();
       const sideWidth = Math.sign(forwardX || 1)*Math.hypot(forwardX,.14*Math.sin(yaw));
       ctx.transform(sideWidth,forwardY,0,.96,0,0);
-      ctx.drawImage(plumage,0,232,280,96,-268,-64,560,192);
+      ctx.drawImage(birdSource,0,232,280,96,-268,-64,560,192);
       ctx.restore();
       wing(-farSide,false);
       ctx.restore();
@@ -231,7 +252,7 @@
       const [dx,dy] = arrows[event.key];
       callTo((destination?.x ?? .5)+dx, (destination?.y ?? .6)+dy);
     });
-    plumage.addEventListener("load",() => draw(0));
+    plumage.addEventListener("load",() => { buildWhitePlumage(); draw(0); });
     plumage.src = "./media/06-Birds/pigeon-plumage.webp";
     new ResizeObserver(resize).observe(hero);
     image.addEventListener("load",resize);
@@ -266,17 +287,6 @@
       window.setTimeout(finishOpening, 2830);
     }
   }
-
-  motionButton.addEventListener("click", () => {
-    if (!html.classList.contains("is-open")) {
-      motionChoice = false;
-      updateMotion();
-      openInvitation();
-    } else {
-      motionChoice = !motion.matches;
-      updateMotion();
-    }
-  });
 
   if (gate) {
     gate.addEventListener("click", openInvitation);
@@ -742,7 +752,6 @@
     modal.hidden = false;
     main.inert = true;
     musicBtn.inert = true;
-    motionButton.inert = true;
     modalClose.focus();
   }
 
@@ -751,7 +760,6 @@
       modal.hidden = true;
       main.inert = false;
       musicBtn.inert = false;
-      motionButton.inert = false;
       modalTrigger?.focus({ preventScroll: true });
     }
   }

@@ -1,0 +1,1632 @@
+:root {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-names: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-devanagari: "Tiro Devanagari Sanskrit", "Nirmala UI", serif;
+
+  /* Exact Noor Palette */
+  --noor-mint: #efffe8;
+  --royale-paper: #efffe8;
+  --noor-blush-ground: #f9e3df;
+  --noor-gate-flap: #f5d1c7;
+  --noor-gate-trim: #9cb08a;
+  --noor-white: #ffffff;
+  --noor-blush: #ffeedb;
+  --royale-cream: #fdf2e1;
+
+  --noor-leaf-950: #1f2b12;
+  --noor-leaf-800: #354a1f;
+  --noor-leaf-700: #435d28;
+  --noor-leaf-600: #557233;
+  --noor-leaf-400: #86a55c;
+
+  --noor-sage-700: #687b59;
+  --noor-sage-600: #819670;
+  --noor-sage-500: #9cb08a;
+  --noor-sage-400: #b6c7a6;
+  --noor-sage-300: #cfdbc3;
+  --noor-sage-200: #e4ebdc;
+
+  --royale-ink: #8c5a2c;
+  --royale-keyline: #c29a70;
+  --royale-gold: #feb669;
+  --royale-wine: #7a2e3a;
+  --royale-ceremony-ink: #40080b;
+  --royale-crimson: #7f1038;
+  --royale-maroon: #560f31;
+
+  --brsvp-accent: #745b9b;
+  --brsvp-ink: #3e2a63;
+  --brsvp-muted: #8a83a3;
+  --brsvp-surface: #ffffff;
+
+  --flower-print: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22130%22%20height%3D%22146%22%20viewBox%3D%220%200%20130%20146%22%3E%3Cdefs%3E%3Cg%20id%3D%22f%22%20fill%3D%22%236f663f%22%20opacity%3D%22.064%22%3E%3Cpath%20d%3D%22M0%2029q-2-11%200-37m0%2034q-15-7-18-21m18%2013q14-5%2019-19M0%208q-10-6-13-17%22%20fill%3D%22none%22%20stroke%3D%22%23766642%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M0-12Q-8-18-1-30Q6-21%200-12m-2%206q-12-1-13-13q12%201%2013%2013m5-1q1-11%2012-15Q15-9%203-7m-2%209q-1-10%209-14q1%2010-9%2014m-3%205q-10%200-15-10q12%200%2015%2010m-5%2013q-14-1-18-14q11%204%2018%2014m15-5Q9%203%2020%200q2%2011-12%2015m-23-9q-10-3-10-13q9%204%2010%2013M3%2024q4-9%2014-8q-5%2010-14%208m-6%201q-7-6-14-4q5%208%2014%204m4%206%203%204-4%204-4-4Z%22%2F%3E%3C%2Fg%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23f%22%20x%3D%2232%22%20y%3D%2234%22%2F%3E%3Cuse%20href%3D%22%23f%22%20x%3D%2297%22%20y%3D%22107%22%2F%3E%3C%2Fsvg%3E");
+  --star-print: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cg%20fill%3D%22%23aea07a%22%20opacity%3D%22.33%22%3E%3Cpath%20d%3D%22m8%203%201.25%203.5L12%208%209.25%209.5%208%2013%206.75%209.5%204%208l2.75-1.5Z%22%2F%3E%3Cpath%20d%3D%22m24%2019%201.25%203.5L28%2024l-2.75%201.5L24%2029l-1.25-3.5L20%2024l2.75-1.5Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --trim-print: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2214%22%3E%3Cpath%20d%3D%22m7%201%201.4%203.8L12%207%208.4%208.4%207%2012l-1.4-3.6L2%207l3.6-2.2Z%22%20fill%3D%22%23eadfb8%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%221%22%20fill%3D%22%237d8967%22%2F%3E%3C%2Fsvg%3E");
+  --print-size: clamp(103px,calc(12 * var(--page-unit)),168px) auto;
+  --shell-w: 100%;
+  --page-unit: 1vw;
+  --screen-h: 100svh;
+  --u: clamp(.68px,min(calc(.2488 * var(--page-unit)),.1185svh),1.25px);
+  --edge: clamp(7px,1.2svh,15px);
+  --gate-inset: 7.86svh;
+  --scroll-w: min(calc(77 * var(--page-unit)),682px);
+  --names-dur: 1.28s;
+  --names-delay: 1.63s;
+  --names-stagger: .23s;
+}
+
+/* One portrait composition, with a centered reading width on larger screens. */
+@media (min-width:600px), (orientation:landscape) {
+  :root { --shell-w: min(100%, 430px); --page-unit: min(1vw, 4.3px); }
+}
+*,*::before,*::after { box-sizing:border-box; }
+html,body { margin:0; color:var(--noor-leaf-700); font-family:var(--font-sans); }
+html { scroll-behavior:smooth; }
+body { background:#dce2d8; }
+.ry-phone-shell {
+  position:relative;
+  width:var(--shell-w);
+  margin-inline:auto;
+  background:var(--royale-paper);
+  box-shadow:0 0 38px #37443122;
+}
+/* Music control */
+.ry-music-btn {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: calc((100% - var(--shell-w)) / 2 + max(12px, env(safe-area-inset-right)));
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(122, 46, 58, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--royale-wine);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.ry-motion-btn {
+  position:fixed; z-index:90; left:calc((100% - var(--shell-w))/2 + max(12px,env(safe-area-inset-left)));
+  top:max(16px,env(safe-area-inset-top)); display:inline-flex; align-items:center; justify-content:center;
+  gap:7px; height:44px; min-width:44px; border-radius:22px; padding:0 13px; cursor:pointer;
+  border:1px solid #7a2e3a29; background:#fffefbed; color:var(--royale-wine);
+  box-shadow:0 5px 15px #0002; font:600 14px/1 var(--font-sans);
+}
+.ry-motion-btn svg { width:15px; height:15px; }
+html[data-motion="full"] .ry-motion-btn span,
+html[data-motion="full"] .motion-play,
+html[data-motion="reduced"] .motion-reduce { display:none; }
+.script-notice { position:fixed; top:0; left:50%; translate:-50% 0; width:var(--shell-w); z-index:99;
+  margin:0; padding:12px; text-align:center; background:#fff6e9; color:#683b2c; }
+.ry-music-btn:hover { transform: scale(1.06); }
+.ry-music-btn__icon { width: 19px; height: 19px; }
+.ry-music-btn__icon--on { display: none; }
+.ry-music-btn[aria-pressed="true"] .ry-music-btn__icon--off { display: none; }
+.ry-music-btn[aria-pressed="true"] .ry-music-btn__icon--on { display: block; }
+
+/* The four illustrated cover leaves open out from the center. */
+.royale-gate {
+  position: fixed; inset: 0; width:var(--shell-w); height:100svh; margin-inline:auto; z-index:60; cursor:pointer;
+  overflow: hidden; -webkit-tap-highlight-color: transparent;
+}
+.royale-gate[hidden] { display: none; }
+.royale-gate:focus-visible { outline: 3px solid #82552b; outline-offset: -5px; }
+.royale-gate__shell { position: relative; width: 100%; height: 100%; isolation: isolate; perspective: max(1000px, calc(145 * var(--page-unit))); }
+.gate-lining,.gate-panel,.royale-card { position: absolute; backface-visibility: hidden; }
+.gate-lining {
+  left: 0; right: 0; height: 50.2%; background-color: #f5d4cb;
+  background-image: var(--star-print); background-size: 35px 35px;
+  box-shadow: inset 0 0 32px #814a2820;
+}
+.gate-lining--start { top: 0; transform-origin: center top; }
+.gate-lining--end { bottom: 0; transform-origin: center bottom; }
+.gate-panel {
+  width: 50.1%; height: calc(50% - var(--gate-inset) + 1px); z-index: 2;
+  background: var(--flower-print) center / var(--print-size) repeat, #efffe8;
+  box-shadow: 0 3px 11px #26331465, inset 0 0 32px #b7d4a830;
+}
+.gate-panel--top-left,.gate-panel--top-right { top: var(--gate-inset); border-top: var(--edge) solid #afbd94; }
+.gate-panel--bottom-left,.gate-panel--bottom-right { bottom: var(--gate-inset); border-bottom: var(--edge) solid #afbd94; }
+.gate-panel--top-left,.gate-panel--bottom-left { left: 0; transform-origin: left center; }
+.gate-panel--top-right,.gate-panel--bottom-right { right: 0; transform-origin: right center; }
+.gate-panel img { position: absolute; display: block; object-fit: contain; height: 84%; width: 92%; pointer-events: none; }
+.gate-panel--top-left img,.gate-panel--top-right img { top: 3%; width: 54%; height: 77%; object-position: center top; }
+.gate-panel--top-left img { left: 9%; }
+.gate-panel--top-right img { right: 9%; }
+.gate-panel--bottom-left img,.gate-panel--bottom-right img { bottom: 4%; height: 66%; width: 72%; object-position: center bottom; }
+.gate-panel--bottom-left img { left: 5%; }
+.gate-panel--bottom-right img { right: 5%; }
+.royale-card {
+  z-index: 3; left: 0; right: 0; top: 50%; translate: 0 -50%;
+  height: min(51svh, calc(111 * var(--page-unit))); min-height: min(335px, 54svh);
+  display: grid; place-items: center; text-align: center; overflow: hidden;
+  background: var(--flower-print) center / var(--print-size) repeat, #ffeedb;
+  box-shadow: 0 12px 25px #35241143, 0 -8px 20px #3524112b, inset 0 0 25px #a8763b24;
+}
+.royale-card__motif { display: none; }
+.royale-card__border { position: absolute; left: 0; right: 0; height: var(--edge); background: #899873 var(--trim-print) center / auto 100% repeat-x; }
+.royale-card__border--top { top: 0; }.royale-card__border--bottom { bottom: 0; }
+.royale-card__inner { display: flex; flex-direction: column; align-items: center; position: relative; width: 100%; }
+.royale-card__symbol { display: block; width: calc(80 * var(--u)); height: calc(82 * var(--u)); object-fit: contain; filter: sepia(.86) saturate(.85) brightness(.83); }
+.royale-card__mantra { margin: calc(12 * var(--u)) 0 0; color: var(--royale-ink); font: 600 calc(25 * var(--u))/1.32 var(--font-devanagari); }
+.royale-card__note { max-width: calc(224 * var(--u)); margin: calc(24 * var(--u)) 0 calc(21 * var(--u)); font: 600 calc(18 * var(--u))/1.3 var(--font-display); color: var(--royale-ink); text-wrap: pretty; }
+.ry-plaque { border: 0; padding: 0; background: transparent; display: inline-grid; place-items: center; position: relative; width: calc(170 * var(--u)); aspect-ratio: 300/78; color: var(--royale-wine); cursor: pointer; }
+.ry-plaque__img { position: absolute; width: 100%; height: 100%; }
+.ry-plaque__label { z-index: 1; font: 600 calc(15 * var(--u))/1 var(--font-display); }
+.royale-card__cue { animation: invitation-pulse 3.4s ease-in-out infinite; }
+@keyframes invitation-pulse { 50% { translate: 0 -2px; filter: drop-shadow(0 4px 4px #7b543227); } }
+@keyframes lift-ink { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.royale-card__inner > :not(.royale-card__cue) { animation: lift-ink 850ms cubic-bezier(.18,.76,.26,1) backwards; }
+.royale-card__mantra { animation-delay: 110ms !important; }
+.royale-card__note { animation-delay: 210ms !important; }
+html.is-open .royale-gate { pointer-events: none; }
+.is-open .royale-card { animation: band-away 1.28s cubic-bezier(.55,.04,.28,1) both; }
+@keyframes band-away { to { transform: translateY(-105svh); } }
+.is-open .gate-panel { animation: leaf-turn 1.72s cubic-bezier(.55,.02,.23,1) .64s both; }
+.gate-panel--top-left,.gate-panel--bottom-left { --leaf-turn: rotateY(-101deg); }
+.gate-panel--top-right,.gate-panel--bottom-right { --leaf-turn: rotateY(101deg); }
+@keyframes leaf-turn { 0% { transform: none; } 62% { filter: brightness(.88); } 100% { transform: var(--leaf-turn); filter: brightness(.75); } }
+.gate-lining--start { --lining-turn: rotateX(100deg); }.gate-lining--end { --lining-turn: rotateX(-100deg); }
+.is-open .gate-lining { animation: lining-turn 1.5s cubic-bezier(.55,.03,.23,1) 1.30s both; }
+@keyframes lining-turn { to { transform: var(--lining-turn); } }
+
+/* =========================================================
+   B. MOBILE HERO (100svh Mandap Courtyard + Stacked Names)
+   ========================================================= */
+.royale-main {
+  position: relative;
+  z-index: 1;
+}
+
+.royale-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(calc(151 * var(--page-unit)), 100svh, calc(233 * var(--page-unit)));
+}
+
+.royale-hero__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.royale-hero__frame::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6%;
+  background: linear-gradient(to bottom, rgba(239, 255, 232, 0), var(--royale-paper));
+  z-index: 2;
+  pointer-events: none;
+}
+
+.royale-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+  transition: transform 6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-open .royale-hero__bg {
+  transform: scale(1);
+}
+
+.royale-couple {
+  position: absolute;
+  top: 17.5%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  margin: 0;
+  padding-inline: 6cqw;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: var(--font-names);
+  font-style: italic;
+  color: var(--royale-wine);
+  text-shadow: 0 0 1cqw rgba(253, 242, 225, 0.6), 0 0 4cqw rgba(253, 242, 225, 0.5);
+}
+
+.royale-couple__name {
+  font-size: min(13cqw, 64px);
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0;
+}
+
+.royale-couple__amp {
+  font-size: min(8.5cqw, 42px);
+  font-weight: 500;
+  line-height: 1;
+  margin-block: -0.5cqw;
+  opacity: 0;
+}
+
+html.is-open .royale-couple__name:first-child {
+  animation: ry-name-in var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) var(--names-delay) forwards;
+}
+
+html.is-open .royale-couple__amp {
+  animation: ry-name-in var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--names-delay) + var(--names-stagger)) forwards;
+}
+
+html.is-open #ryGroomName {
+  animation: ry-name-in var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--names-delay) + var(--names-stagger) * 2) forwards;
+}
+
+@keyframes ry-name-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  top: calc(min(100%, 100svh) - 46px);
+  transform: translate(-50%, -100%);
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  font-family: var(--font-names);
+  font-style: italic;
+  font-size: 23px;
+  font-weight: 600;
+  color: #fff8ee;
+  text-shadow: 0 2px 12px rgba(24, 14, 10, 0.55);
+  opacity: 0;
+  transition: opacity 0.8s ease 2.6s;
+}
+
+html.is-open .scroll-cue {
+  opacity: 1;
+}
+
+.scroll-cue svg {
+  width: 30px;
+  height: 30px;
+  animation: scroll-cue-nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-cue-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* The sheet and the lower roller reveal the same distance throughout the unroll. */
+.royale-scrolls { display: grid; justify-items: center; gap: clamp(86px,calc(12 * var(--page-unit)),155px); padding: clamp(78px,calc(9 * var(--page-unit)),135px) 0; }
+.royale-scroll { position: relative; width: var(--scroll-w); isolation: isolate; }
+.royale-scroll__stage { position: relative; z-index: 1; clip-path:inset(0); }
+.royale-scroll__sheet {
+  position: relative; display: grid; place-items: center; padding: clamp(35px,calc(5 * var(--page-unit)),70px) 7%; min-height: calc(var(--scroll-w) * 1.025);
+  background: linear-gradient(0deg,#8a5d3130,transparent 11%,transparent 91%,#ae74462b),repeating-linear-gradient(90deg,#98633b08 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,#fffbf2,#fff0dd 72%,#efd4b4);
+  box-shadow: inset 0 0 15px #bd8a5e55; color: #45542c;
+}
+.royale-scroll__sheet::before,.royale-scroll__sheet::after { content:""; position:absolute; inset-block:0; width:2.4%; background:var(--star-print) center / 15px 24px; border-inline:1px solid #d7a46d; }
+.royale-scroll__sheet::before { left:0; }.royale-scroll__sheet::after { right:0; }
+.royale-scroll__body { width: 100%; text-align: center; }
+.royale-scroll__body :where(h2,p) { margin:0; }
+.royale-scroll__name { font: 600 clamp(24px,calc(3.1 * var(--page-unit)),44px)/1.12 var(--font-display); text-wrap: balance; }
+.royale-scroll__rel { margin: clamp(12px,calc(2 * var(--page-unit)),29px) 0 4px !important; font: 500 clamp(14px,calc(1.55 * var(--page-unit)),21px)/1.2 var(--font-display); }
+.royale-scroll__elders,.royale-scroll__compliments { display:grid; justify-items:center; gap:2px; }
+.royale-scroll__elder,.royale-scroll__line,.royale-scroll__note { font: 500 clamp(16px,calc(1.83 * var(--page-unit)),26px)/1.23 var(--font-display); text-wrap: balance; }
+.royale-scroll__amp { font: 500 clamp(14px,calc(1.5 * var(--page-unit)),21px)/1.1 var(--font-display); }
+.royale-scroll__compliments,.royale-scroll__note { margin-top: clamp(18px,calc(2.5 * var(--page-unit)),35px) !important; }
+.royale-scroll__compliments { gap:.85em; }
+.scroll-flourish { width: 61%; height:auto; display:block; margin:clamp(22px,calc(3.4 * var(--page-unit)),47px) auto 0; }
+.royale-scroll__rod { position:absolute; width:114%; height:auto; left:-7%; z-index:3; transform: translateY(-50%); pointer-events:none; filter: drop-shadow(0 6px 6px #4c2c2055); }
+.royale-scroll__rod--top { top:0; }.royale-scroll__rod--bottom { top:100%; }
+.scroll-bloom { width:55%; height:auto; position:absolute; top:50%; left:50%; translate:-50% -50%; z-index:0; }
+/* A fixed top roller anchors the paper as the lower roller pays it out. */
+.scroll-center { position:absolute; top:50%; left:50%; width:1px; height:1px; pointer-events:none; }
+.royale-scroll.is-armed .royale-scroll__stage {
+  clip-path:inset(0 0 calc(100% - var(--open-edge)) 0);
+}
+.royale-scroll.is-armed .royale-scroll__rod--bottom {
+  top:var(--open-edge);
+  transform:translateY(-50%) scaleY(var(--roll-thickness));
+}
+.royale-scroll.is-armed .scroll-bloom { visibility:hidden; }
+.royale-scroll.is-armed::after {
+  content:""; position:absolute; left:0; right:0; top:var(--open-edge);
+  height:clamp(10px,4.7%,20px); transform:translateY(-100%); z-index:2; pointer-events:none;
+  background:linear-gradient(to bottom,transparent,#fff6d75c 32%,#74522280 91%);
+  opacity:var(--curl-opacity);
+}
+.scroll-replay {
+  appearance:none; position:absolute; top:0; right:2%; z-index:4; translate:0 -50%;
+  display:grid; place-items:center; width:44px; height:44px; padding:0; border:0;
+  color:#77501e; background:transparent; cursor:pointer;
+  visibility:hidden;
+}
+.royale-scroll.is-unrolled .scroll-replay,.scroll-replay:focus-visible { visibility:visible; }
+.scroll-replay { display:flex; align-items:center; justify-content:center; gap:3px; width:58px; font:600 11px/1 var(--font-display); }
+.scroll-replay svg { width:11px; height:11px; }
+html[data-motion="reduced"] .scroll-replay { display:none; }
+
+/* =========================================================
+   D. MOBILE HANGING PHOTO GALLERY (Snap Carousel)
+   ========================================================= */
+.royale-gallery {
+  position: relative;
+  height: 832px;
+  padding-block: 36px;
+  margin-top: 48px;
+  overflow: hidden;
+}
+
+
+
+.royale-gallery__backdrop {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.14) 100%),
+    url("./media/hero-mandap.jpg");
+  background-size: cover;
+  background-position: center 45%;
+  filter: brightness(1.06);
+  z-index: 0;
+}
+
+.royale-gallery__scroll {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 760px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+
+.royale-gallery__scroll::-webkit-scrollbar { display: none; }
+.royale-gallery__scroll.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+
+.royale-gallery__track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  height: 100%;
+  width: max-content;
+  perspective: 1400px;
+}
+
+.royale-gallery__rail {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background-image: url("./media/05-Hanging-hardware-and-icons/Green-rail-with-hanging-ring.webp");
+  background-repeat: repeat-x;
+  background-size: auto 16px;
+  z-index: 4;
+}
+
+.gframe {
+  margin: 0;
+  flex: 0 0 var(--shell-w);
+  padding-top: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-snap-align: center;
+  transform-origin: center 64px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  user-select: none;
+}
+
+.gframe__cord {
+  height: calc(var(--hang, 118px) - 8px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.gframe__cord img {
+  width: 200px;
+  height: calc(100% + 12px);
+  object-fit: contain;
+  object-position: top center;
+}
+
+.gframe__body {
+  position: relative;
+  margin-top: -10px;
+  filter: drop-shadow(0 20px 30px rgba(31, 43, 18, 0.24));
+}
+
+.gframe--portrait .gframe__body,
+.gframe--story .gframe__body {
+  width: min(80%, 340px);
+}
+
+.gframe--landscape .gframe__body {
+  width: min(90%, 420px);
+}
+
+.gframe__frame-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.gframe__photo-slot {
+  position: absolute;
+  top: 12.5%;
+  left: 14%;
+  right: 14%;
+  bottom: 20%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.gframe--landscape .gframe__photo-slot {
+  top: 14%;
+  left: 11.8%;
+  right: 11.8%;
+  bottom: 21%;
+}
+
+.gframe__placeholder {
+  font-family: var(--font-names);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--royale-wine);
+  opacity: 0.78;
+}
+
+.gframe__photo-slot img.gframe__uploaded {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gframe__file {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gframe__caption {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 8.5%;
+  text-align: center;
+  font-family: var(--font-names);
+  font-style: italic;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--noor-leaf-700);
+  pointer-events: none;
+}
+
+.gframe__story {
+  position: absolute;
+  inset: 14% 12%;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--font-names);
+  font-style: italic;
+  font-size: 21.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--noor-leaf-700);
+  pointer-events: none;
+}
+
+/* =========================================================
+   E. MOBILE DATE REVEAL (Exact 390x844 Stage Coordinates)
+   ========================================================= */
+.royale-date {
+  padding: 24px 24px 72px;
+  overflow-x: clip;
+}
+
+.royale-date__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 66;
+  container-type: inline-size;
+}
+
+.royale-date__lotus {
+  position: absolute;
+  left: 28.2cqw;
+  top: 2.3cqw;
+  width: 43.6cqw;
+  height: auto;
+  pointer-events: none;
+}
+
+.royale-date__confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 6;
+}
+
+.ry-confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  animation: ry-flake-arc 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ry-flake-arc {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4) rotate(0deg); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot)); }
+}
+
+.royale-date__plaques {
+  position: absolute;
+  left: 10.5cqw;
+  right: 10.5cqw;
+  top: 31.4cqw;
+  display: flex;
+  gap: 2.2cqw;
+  z-index: 1;
+}
+
+.ry-date-plaque {
+  position: relative;
+  flex: 1 1 0;
+  aspect-ratio: 84 / 60;
+  display: grid;
+  place-items: center;
+}
+
+.ry-date-plaque.is-knock {
+  animation: ry-date-knock 420ms ease-out forwards;
+}
+
+@keyframes ry-date-knock {
+  0%, 100% { transform: translateY(0); }
+  38% { transform: translateY(-4px); }
+}
+
+.ry-date-plaque__tile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.royale-date__cap {
+  position: absolute;
+  top: 5.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: clamp(8px, 2.3cqw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--noor-leaf-700);
+  z-index: 2;
+}
+
+.royale-date__window {
+  position: relative;
+  z-index: 2;
+  margin-top: 16%;
+  height: 10.7cqw;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+}
+
+.royale-date__strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform var(--roll-ms, 1750ms) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.royale-date__cell {
+  height: 10.7cqw;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--noor-leaf-950);
+  line-height: 1;
+}
+
+.ry-date-plaque[data-slot="day"] .royale-date__cell {
+  font-size: 6.8cqw;
+}
+
+.ry-date-plaque[data-slot="month"] .royale-date__cell,
+.ry-date-plaque[data-slot="year"] .royale-date__cell {
+  font-size: 5.6cqw;
+}
+
+.royale-date__elephant {
+  position: absolute;
+  top: 34.8cqw;
+  width: 32.7cqw;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.royale-date__elephant--left { left: -20px; }
+.royale-date__elephant--right { right: -20px; }
+
+.royale-date__elephant img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.royale-date__elephant-patch {
+  position: absolute;
+  z-index: 0;
+  width: 30%;
+  height: 29%;
+  top: 44%;
+  left: 38%;
+  border-radius: 18%;
+  background: #fdf2e1;
+}
+
+.royale-date__elephant--right .royale-date__elephant-patch {
+  left: 32%;
+}
+
+.royale-date__action {
+  position: absolute;
+  top: 52cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+}
+
+.ry-plaque--date {
+  width: 164px;
+  height: 43px;
+}
+
+.ry-plaque--date .ry-plaque__label {
+  font-size: 13px;
+}
+
+.ry-plaque--date.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+  transition: opacity 0.35s ease;
+}
+
+.royale-date__after {
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-names);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--royale-crimson);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 620ms ease 200ms;
+}
+
+.royale-date__after.is-visible {
+  opacity: 1;
+}
+
+/* =========================================================
+   F. MOBILE CEREMONIES (#f9e3df Blush + Corner Florals)
+   ========================================================= */
+.royale-ceremonies {
+  position: relative;
+  background-color: transparent;
+  padding: calc(clamp(90px, 35%, 240px) * 0.42 + 16px) 0 48px;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ryc-corner {
+  position: absolute;
+  top: 0;
+  width: min(35%, 240px);
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ryc-corner--left { left: 0; }
+.ryc-corner--right { right: 0; }
+
+.ryc-title {
+  margin: 0 0 28px;
+  padding-inline: 24px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, calc(7 * var(--page-unit)), 52px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--noor-leaf-700);
+  text-align: center;
+  position: relative;
+  z-index: 4;
+}
+
+.ryc-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: min(calc(9.5 * var(--page-unit)), 52px);
+  justify-items: center;
+}
+
+.ryc-divider {
+  width: min(81%, 432px);
+  height: auto;
+}
+
+.ryc-card {
+  position: relative;
+  width: 90%;
+  aspect-ratio: 447 / 598;
+  container-type: inline-size;
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  transition: opacity 700ms ease, transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ryc-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ryc-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 32px rgba(31, 43, 18, 0.16));
+}
+
+.ryc-card__content {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 7.5%;
+  z-index: 2;
+  color: var(--royale-ceremony-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 3cqw;
+}
+
+.ryc-card__name {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 8cqw;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.ryc-card__venue-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+}
+
+.ryc-card__venue {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 5cqw;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.ryc-card__map {
+  flex: 0 0 auto;
+  width: 13.5cqw;
+  height: 13.5cqw;
+  border-radius: 10px;
+  border: 1.5px solid rgba(64, 8, 11, 0.45);
+  background: rgba(255, 255, 255, 0.72);
+  display: grid;
+  place-items: center;
+}
+
+.ryc-card__map img {
+  width: 56%;
+  height: 56%;
+  object-fit: contain;
+  animation: ry-pin-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes ry-pin-bob {
+  0%, 20%, 100% { transform: translateY(0); }
+  10% { transform: translateY(-4px); }
+}
+
+.ryc-card__meta {
+  padding-top: 4%;
+  margin-top: 2%;
+  border-top: 1px solid rgba(64, 8, 11, 0.35);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.ryc-card__date {
+  font-family: var(--font-sans);
+  font-size: 4.6cqw;
+  font-weight: 500;
+}
+
+.ryc-card__time {
+  font-family: var(--font-sans);
+  font-size: 3.3cqw;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+/* =========================================================
+   H & I. MOBILE SOCIAL + OUTRO EASEL
+   ========================================================= */
+.royale-social {
+  padding: 30px 20px;
+  display: grid;
+  place-items: center;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, calc(5 * var(--page-unit)), 52px);
+}
+
+.royale-social__btn {
+  width: 90px;
+  height: 90px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--royale-wine);
+  cursor: pointer;
+  filter: drop-shadow(0 6px 12px rgba(86, 15, 49, 0.22));
+  transition: transform 0.25s ease;
+}
+
+.royale-social__btn:hover { transform: translateY(-3px) scale(1.05); }
+
+.royale-outro {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 940 / 1672;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.royale-outro__image {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%),
+    url("./media/hero-mandap.jpg");
+  background-size: cover;
+  background-position: center 42%;
+  z-index: 0;
+}
+
+.royale-outro__easel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 26px 0 10px;
+  container-type: inline-size;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.royale-outro__easel-img {
+  height: 100%;
+  width: auto;
+  max-width: 92%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+}
+
+.royale-outro__board {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34%;
+  text-align: center;
+}
+
+.royale-outro__line {
+  margin: 0;
+  font-family: var(--font-names);
+  font-style: italic;
+  font-size: 5.8cqw;
+  font-weight: 400;
+  line-height: 1.4;
+  text-wrap: balance;
+  color: var(--noor-leaf-700);
+}
+
+/* =========================================================
+   J. MOBILE RSVP (#balcony-rsvp, Exact 390x844 Layout)
+   ========================================================= */
+.brsvp-wrap {
+  padding: 48px 24px;
+  display: grid;
+  place-items: center;
+}
+
+.brsvp {
+  width: 100%;
+  background: var(--brsvp-surface);
+  border-radius: 26px;
+  padding: 28px clamp(16px, calc(5 * var(--page-unit)), 24px) 26px;
+  box-shadow: 0 20px 50px rgba(62, 42, 99, 0.1);
+  color: var(--brsvp-ink);
+  display: flex;
+  flex-direction: column;
+}
+
+.brsvp__head {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.brsvp__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.brsvp__flourish {
+  width: 42px;
+  height: 12px;
+  color: #b7a8d1;
+  flex: 0 0 auto;
+}
+
+.brsvp__title {
+  margin: 0;
+  font-family: var(--font-names);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--brsvp-ink);
+}
+
+.brsvp__lead {
+  margin: 10px 0 8px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--brsvp-muted);
+}
+
+.brsvp__heart {
+  width: 16px;
+  height: 16px;
+  color: #c8a2c8;
+}
+
+.brsvp-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.brsvp-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brsvp-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.brsvp-input,
+.brsvp-textarea {
+  width: 100%;
+  border: 1px solid #e1dceb;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--brsvp-ink);
+  background: #fdfcff;
+  outline: none;
+}
+
+.brsvp-input { height: 50px; }
+.brsvp-textarea { min-height: 88px; }
+
+.brsvp-input:focus,
+.brsvp-textarea:focus {
+  border-color: var(--brsvp-accent);
+  box-shadow: 0 0 0 3px rgba(116, 91, 155, 0.14);
+}
+
+.brsvp-hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--brsvp-muted);
+}
+
+.brsvp-headcount {
+  margin: 20px 0 24px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f6f4fa;
+  border: 1px solid #ebe6f4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.brsvp-headcount__label {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.brsvp-stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brsvp-step-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid #ded9ea;
+  background: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--brsvp-ink);
+  cursor: pointer;
+}
+
+.brsvp-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.brsvp-step-val {
+  width: 68px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid #ded9ea;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.brsvp-headcount__hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--brsvp-muted);
+}
+
+.brsvp__rule {
+  border: 0;
+  height: 1px;
+  background: #ece8f3;
+  margin: 0 0 20px;
+}
+
+.brsvp-sched-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.brsvp-sched-head__title {
+  margin: 0 0 2px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.brsvp-sched-head__sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--brsvp-muted);
+}
+
+.brsvp-events {
+  border: 1px solid #ebe6f4;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.brsvp-event {
+  padding: 14px 16px;
+  border-bottom: 1px solid #ebe6f4;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.brsvp-event:last-child { border-bottom: 0; }
+
+.brsvp-event__name {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.brsvp-opts {
+  display: flex;
+  gap: 8px;
+}
+
+.brsvp-opt {
+  flex: 1 1 0;
+  position: relative;
+  cursor: pointer;
+}
+
+.brsvp-opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.brsvp-opt span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1px solid #ded9ea;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--brsvp-ink);
+  transition: all 0.2s ease;
+}
+
+.brsvp-opt span::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid #9f98b8;
+}
+
+.brsvp-opt input:checked + span {
+  border-color: var(--brsvp-accent);
+  background: #f2eef9;
+  color: var(--brsvp-accent);
+  font-weight: 600;
+}
+
+.brsvp-opt input:checked + span::before {
+  border-color: var(--brsvp-accent);
+  background: var(--brsvp-accent);
+  box-shadow: inset 0 0 0 2.5px #ffffff;
+}
+
+.brsvp-wish {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.brsvp-submit {
+  width: 100%;
+  height: 55px;
+  padding: 17px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #745b9b 0%, #b76fa8 60%, #e08bb0 100%);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(116, 91, 155, 0.28);
+}
+
+.brsvp-submit svg { width: 17px; height: 17px; }
+
+.brsvp__status {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  min-height: 1.2em;
+  color: var(--brsvp-accent);
+}
+
+/* =========================================================
+   MODALS
+   ========================================================= */
+.ry-modal[hidden] { display: none; }
+
+.ry-modal {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--shell-w);
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  grid-template-rows:minmax(0,1fr);
+}
+
+.ry-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(42, 12, 24, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.ry-modal__dialog {
+  max-height:100%;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background: var(--royale-cream);
+  border: 1.5px solid var(--royale-gold);
+  border-radius: 18px;
+  padding: 32px 24px 26px;
+  box-shadow: 0 24px 60px rgba(62, 8, 35, 0.3);
+  animation: ry-modal-pop 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--royale-crimson);
+}
+
+@keyframes ry-modal-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ry-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  color: var(--royale-crimson);
+  cursor: pointer;
+}
+
+.ry-modal__title {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.ry-modal__rule {
+  height: 1px;
+  width: 60%;
+  margin: 0 auto 18px;
+  background: linear-gradient(90deg, transparent, var(--royale-gold), transparent);
+}
+
+.ry-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ry-modal__text {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 14.5px;
+  color: var(--royale-maroon);
+}
+
+.ry-modal__card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(127, 16, 56, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.48);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ry-modal__row-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--royale-ink);
+  text-transform: uppercase;
+}
+
+.ry-modal__row-main { font-size: 15px; font-weight: 500; }
+.ry-modal__row-sub { font-size: 13px; color: var(--royale-ink); }
+
+.ry-modal__primary {
+  margin-top: 6px;
+  width: 100%;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--royale-crimson);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.ry-modal__secondary {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid rgba(127, 16, 56, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--royale-crimson);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  cursor: pointer;
+}
+/* Guest scenes */
+.royale-main { overflow: clip; }
+.royale-hero__bg { transform: scale(1.045); transition: transform 9s cubic-bezier(.17,.72,.26,1); }
+.royale-couple:focus { outline: none; }
+.royale-couple__amp { margin-block: .04em; }
+.royale-gallery { height: clamp(540px,91svh,840px); padding: 0; margin: 0; }
+.royale-gallery__backdrop { background: linear-gradient(#fff6ec18,#fff8ed12),url('./media/scenes/garden.webp') center / cover; transform: scale(1.025); }
+.royale-gallery__scroll { height: 100%; scroll-padding-inline: calc(6 * var(--page-unit)); }
+
+.royale-gallery__track { gap: max(calc(5 * var(--page-unit)),20px); padding-inline: max(calc(8 * var(--page-unit)),24px); --rail-top: clamp(60px,13svh,128px); }
+.royale-gallery__rail { top: var(--rail-top); height: 8px; background: linear-gradient(#a5bd60,#42572a 70%,#61793d); box-shadow: 0 1px 2px #41543177; }
+.gframe { flex: none; width: clamp(205px,calc(67 * var(--page-unit)),344px); padding-top: var(--rail-top); transform-origin: center var(--rail-top); }
+.gframe--landscape { width:clamp(255px,calc(80 * var(--page-unit)),480px); }
+.gframe--story { width:clamp(225px,calc(66 * var(--page-unit)),340px); }
+.gframe__cord { height: calc(var(--hang) * .78); position:relative; width:100%; }
+.gframe__cord::before { content:''; z-index:1; position:absolute; top:-3px; left:50%; translate:-50% 0; width:12px; height:12px; border:2px solid #af9f65; border-radius:50%; box-shadow: 0 1px 2px #56422266; }
+.gframe__cord img { width: 62%; height: 100%; object-fit: fill; }
+.gframe .gframe__body { width:100%; margin-top:-2px; }
+.gframe__story { font-size: clamp(18px,calc(1.7 * var(--page-unit)),24px); line-height:1.5; }
+.gframe__caption { font-size:clamp(20px,calc(1.8 * var(--page-unit)),26px); }
+
+.gframe__photo-slot:focus-within,.royale-gallery__scroll:focus-visible { outline: 2px solid #876527; outline-offset: 3px; }
+.royale-date { padding:clamp(34px,calc(6 * var(--page-unit)),80px) 0; }
+.royale-date__stage { width:min(100%,1080px); margin:auto; aspect-ratio:100/66; }
+.royale-date__plaques { left:15%;right:15%;gap:2.7%;top:44%; }
+.ry-date-plaque { aspect-ratio:1.36; }
+.royale-date__lotus { width:42%; left:29%; top:1%; max-height:40%; object-fit:contain; }
+.royale-date__cap { top:6%; font-size:clamp(9px,1.45cqw,17px); color:#79513e; }
+.royale-date__window,.royale-date__cell { height:9cqw; }
+.royale-date__window { margin-top:17%; }
+.royale-date__elephant { top:50%;width:24%; }
+.royale-date__elephant--left { left:1%; }.royale-date__elephant--right { right:1%; }
+.royale-date__elephant-patch { display:none; }
+.royale-date__action { top:78%; }
+.ry-plaque--date { width:clamp(132px,29cqw,282px); height:auto; }
+.ry-plaque--date .ry-plaque__label { font-size:clamp(14px,2.1cqw,23px); }
+.royale-date__after { font-size:clamp(21px,3.6cqw,44px); }
+.royale-date.is-present .royale-date__lotus { animation: lift-ink 1.25s ease-out both; }
+.royale-date.is-present .royale-date__stage .royale-date__plaques { animation: lift-ink 1.15s ease-out .12s backwards; }
+.royale-date.is-present .royale-date__elephant { animation: elephant-enter 1.35s cubic-bezier(.18,.7,.26,1) .18s backwards; }
+.royale-date__elephant--left { --arrive-x:-12%; }.royale-date__elephant--right { --arrive-x:12%; }
+@keyframes elephant-enter { from { opacity:0; translate:var(--arrive-x) 1%; } }
+.ryc-card { width:min(89%,430px); aspect-ratio: 823/1200; opacity:1; transform:none; }
+.ryc-card__bg { width:100%;height:100%;object-fit:fill; }
+.ryc-card__art { position:absolute; left:16%; top:14%; width:68%; height:38%; object-fit:contain; pointer-events:none; }
+.ryc-card__content { left:10%;right:10%;bottom:8%;gap:3.2cqw; }
+.ryc-card__name { font-size:8.8cqw; margin-bottom: 2.8cqw; }
+.ryc-card__venue { font-size:5.15cqw; }
+.ryc-card__meta { gap:.4em; }
+.ryc-card.is-visible .ryc-card__bg { animation: card-rise 1.25s cubic-bezier(.2,.74,.22,1) both; }
+.ryc-card.is-visible .ryc-card__art { animation: card-rise 1.45s cubic-bezier(.2,.74,.22,1) .1s backwards; }
+.ryc-card.is-visible .ryc-card__content > * { animation: lift-ink .95s ease-out .23s backwards; }
+.ryc-card.is-visible .ryc-card__content > :nth-child(2) { animation-delay:.33s; }
+.ryc-card.is-visible .ryc-card__content > :nth-child(3) { animation-delay:.42s; }
+@keyframes card-rise { from { opacity:0; translate:0 16px; scale:.98; } }
+.ryc-card__map img { animation: none; }
+.ryc-card__map:hover img,.ryc-card__map:focus-visible img { animation: ry-pin-bob .8s ease-in-out; }
+.royale-ceremonies.is-present .ryc-title { animation: lift-ink 1.15s ease-out both; }
+.royale-outro { aspect-ratio:9/16; }
+.royale-outro__image { background: url('./media/scenes/garden.webp') center / cover; }
+.royale-outro__easel { inset:13% auto 4% 50%; width:auto; aspect-ratio:491/1200; translate:-50% 0; padding:0; display:block; }
+.royale-outro__easel-img { width:100%;height:100%;max-width:none; }
+.royale-outro__board { top:42%;width:73%; }
+.royale-outro__line { font-size:clamp(15px,10cqw,42px); line-height:1.22; }
+.royale-outro.is-present .royale-outro__easel { animation: easel-in 1.45s cubic-bezier(.2,.72,.23,1) both; transform-origin: center bottom; }
+.royale-outro.is-present .royale-outro__line { animation: lift-ink 1.25s ease .26s backwards; }
+@keyframes easel-in { from { opacity:0; transform:translateY(12px) rotate(-1.2deg); } }
+.brsvp { max-width:640px; }
+.brsvp__status:empty { display:none; }
+[hidden] { display:none !important; }
+:focus-visible { outline: 2px solid #78402e; outline-offset: 4px; }
+
+html:not(.invitation-ready) { overflow:hidden; }
+html:not(.invitation-ready) body { overflow:hidden; height:100svh; }
+@media (max-height:500px) {
+  .royale-card__symbol { height:clamp(24px,9svh,45px); }
+  .royale-card__mantra { font-size:clamp(14px,4svh,20px); margin-top:4px; }
+  .royale-card__note { max-width:min(80%,230px); font-size:clamp(12px,3.2svh,15px); line-height:1.17; margin-block:6px; }
+  .royale-card__cue { width:clamp(100px,28svh,140px); }
+  .royale-card__cue .ry-plaque__label { font-size:clamp(11px,2.8svh,13px); }
+}
+html[data-motion="reduced"], html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation-duration:1ms !important; animation-delay:0ms !important; animation-iteration-count:1 !important; transition-duration:1ms !important; transition-delay:0ms !important; scroll-behavior:auto !important; }
+html[data-motion="reduced"] .gframe { transform:none !important; }
+
+.royale-couple { z-index:3; }
+.royale-card__note { font-weight:500; }
+.petal-drift { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.petal-drift i {
+  position:absolute; top:27%; left:var(--left); width:8px; height:5px; opacity:0;
+  border-radius:80% 15% 75% 25%; background:linear-gradient(135deg,#fce5d4,#d38489 79%);
+}
+.is-open .petal-drift i { animation:petal-cross var(--duration) ease-in-out var(--delay) infinite; animation-play-state:paused; }
+.is-open .in-view .petal-drift i { animation-play-state:running; }
+.petal-drift i:nth-child(1) { --left:8%; --duration:12s; --delay:2s; --fall:46svh; }
+.petal-drift i:nth-child(2) { --left:77%; --duration:14s; --delay:5s; --fall:56svh; }
+.petal-drift i:nth-child(3) { --left:25%; --duration:15.5s; --delay:9s; --fall:46svh; }
+.petal-drift i:nth-child(4) { --left:61%; --duration:11s; --delay:7s; --fall:52svh; }
+.petal-drift i:nth-child(5) { --left:89%; --duration:16s; --delay:3.4s; --fall:50svh; }
+@keyframes petal-cross {
+  0% { transform:translate3d(-8px,0,0) rotate(-25deg); opacity:0; }
+  18% { opacity:.64; }
+  52% { transform:translate3d(17px,calc(var(--fall) * .53),0) rotate(112deg) rotateY(62deg); }
+  78% { opacity:.48; }
+  100% { transform:translate3d(-14px,var(--fall),0) rotate(235deg); opacity:0; }
+}
+.royale-gate { --band-h: max(min(51svh,calc(111 * var(--page-unit))),min(335px,54svh)); }
+.gate-panel img { height:clamp(48px,calc(50svh - var(--band-h) / 2 - var(--gate-inset) - 25px),245px); }
+.gate-panel--top-left img,.gate-panel--top-right img { width:63%; }
+.gate-panel--bottom-left img,.gate-panel--bottom-right img { width:80%; }
+html[data-motion="reduced"] .petal-drift { display:none; }
+/* The palace, printed paper and blush spread share one continuous ground.
+   Feather only the scenery. Foreground type, flower paintings and frames remain crisp. */
+.royale-main {
+  --wash: clamp(74px,calc(12 * var(--page-unit)),180px);
+  isolation:isolate;
+  background: var(--flower-print) center top / var(--print-size) repeat,
+    linear-gradient(100deg,#f4f9e8 0%,var(--royale-paper) 32%,#f4faeb 73%,#edf5df 100%);
+}
+.royale-hero__frame::after { content:none; }
+.hero-picture {
+  display:block; position:absolute; inset:0;
+  mask-image:linear-gradient(to bottom,#000 calc(100% - var(--wash)),rgba(0,0,0,.96) calc(100% - var(--wash) * .76),rgba(0,0,0,.40) calc(100% - var(--wash) * .30),transparent);
+}
+.royale-gallery__backdrop,.royale-outro__image {
+  mask-image:linear-gradient(to bottom,transparent,#000 var(--wash),#000 calc(100% - var(--wash)),transparent);
+}
+.royale-gallery__backdrop { transform:none; }
+.royale-ceremonies { isolation:isolate; background:none; }
+.royale-ceremonies::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(to bottom,transparent,var(--noor-blush-ground) var(--wash),var(--noor-blush-ground) calc(100% - var(--wash)),transparent);
+}
+.ryc-corner { top:clamp(4px,calc(1.1 * var(--page-unit)),16px); }
+.royale-hero .scroll-cue { top:auto; bottom:4.8%; transform:translateX(-50%); }
+
+/* The invisible control follows the visible sky across aspect ratios. */
+.ry-sky-target {
+  appearance:none; position:absolute; inset:0 0 auto; width:100%; height:var(--sky-height,36%);
+  padding:0; border:0; background:transparent; z-index:2; cursor:crosshair;
+  touch-action:pan-y pinch-zoom; -webkit-tap-highlight-color:transparent;
+}
+.ry-sky-target:focus-visible { outline-offset:-5px; outline:2px dashed #825d43; }
+.royale-couple { pointer-events:none; }
+.ry-bird-layer {
+  display:block; position:absolute; top:0; left:0; width:100%; height:var(--sky-height,36%);
+  z-index:2; pointer-events:none;
+}
+.royale-gallery__track { perspective:none; }
+.royale-gallery__scroll { scroll-snap-type:x proximity; scroll-padding-inline:0; }
+.royale-gallery__scroll.is-gliding,.royale-gallery__scroll.is-dragging { scroll-snap-type:none; scroll-behavior:auto; }
+.gframe { will-change:auto; }
+.gframe__suspension { display:flex; flex-direction:column; align-items:center; width:100%; transform-origin:center 3px; will-change:transform; }
+.gframe__cord::before { z-index:4; }
+.gallery-controls {
+  position:absolute; left:50%; bottom:4%; transform:translateX(-50%); z-index:5;
+  display:flex; align-items:center; gap:7px; color:#4e5732;
+  border-radius:28px; padding:2px 4px 2px 15px; background:#fcf5e4ed;
+  box-shadow:0 2px 10px #66452820; font:italic 600 20px/1 var(--font-names);
+}
+.gallery-controls span { white-space:nowrap; }
+.gallery-play { width:44px; height:44px; display:grid; place-items:center; border:0; background:transparent; color:inherit; cursor:pointer; border-radius:50%; }
+.gallery-play::before { content:""; width:10px; height:13px; border-inline:3px solid currentColor; }
+.gallery-play[data-paused="true"]::before { width:0; height:0; border:7px solid transparent; border-right:0; border-left:11px solid currentColor; }
+.royale-gallery { container-type:inline-size; --gallery-h:clamp(570px,94svh,860px); height:var(--gallery-h); }
+.royale-gallery__backdrop { background:linear-gradient(#fff8e91a,#fffbec1f),url('./media/scenes/mandap-portrait.webp') center 54% / cover; }
+.royale-gallery__track {
+  --rail-top:clamp(62px,10svh,93px);
+  --portrait-w:min(78cqw,352px,calc((var(--gallery-h) - var(--rail-top) - 212px) * .72));
+  gap:max(calc(7 * var(--page-unit)),25px);
+  padding-inline-start:calc((100cqw - var(--portrait-w)) / 2);
+  padding-inline-end:calc((100cqw - min(83cqw,420px)) / 2);
+}
+.gframe--portrait,.gframe--story { width:var(--portrait-w); }
+.gframe--landscape { width:min(83cqw,420px); }
+.gframe__cord { height:calc(var(--hang) * .74); }
+html[data-motion="reduced"] .gallery-controls { display:none; }

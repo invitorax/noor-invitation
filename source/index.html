@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="preload" as="image" href="./media/06-Birds/pigeon-plumage.webp" />
+  <meta name="theme-color" content="#efffe8" />
+  <title>Ankita &amp; Kaushik — Wedding Invitation</title>
+  <link rel="stylesheet" href="./media/fonts/fonts.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="ryPhoneShell" class="ry-phone-shell">
+
+    <noscript><p class="script-notice">Enable JavaScript in Chrome and reopen this invitation to play the animations.</p></noscript>
+    <button id="ryMotionBtn" class="ry-motion-btn" type="button" aria-label="Play animations" hidden>
+      <svg class="motion-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8a.8.8 0 0 1 1.2-.7l12 7.2a.8.8 0 0 1 0 1.4l-12 7.2a.8.8 0 0 1-1.2-.7z"/></svg>
+      <svg class="motion-reduce" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      <span>Play animations</span>
+    </button>
+    <button id="ryMusicBtn" class="ry-music-btn" type="button" aria-label="Play music" aria-pressed="false" title="Toggle music">
+      <svg class="ry-music-btn__icon ry-music-btn__icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg class="ry-music-btn__icon ry-music-btn__icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+    <div id="ryGate" class="royale-gate" role="button" tabindex="0" aria-label="Open the invitation">
+      <div class="royale-gate__shell">
+        <div class="gate-lining gate-lining--start" aria-hidden="true"></div>
+        <div class="gate-lining gate-lining--end" aria-hidden="true"></div>
+        <div class="gate-panel gate-panel--top-left" aria-hidden="true"><img width="409" height="700" src="./media/02-Ornaments/Lotus-sprig-left.webp" alt="" draggable="false" /></div>
+        <div class="gate-panel gate-panel--top-right" aria-hidden="true"><img width="408" height="700" src="./media/02-Ornaments/Lotus-sprig-right.webp" alt="" draggable="false" /></div>
+        <div class="gate-panel gate-panel--bottom-left" aria-hidden="true"><img width="675" height="700" src="./media/02-Ornaments/Elephant-facing-right.webp" alt="" draggable="false" /></div>
+        <div class="gate-panel gate-panel--bottom-right" aria-hidden="true"><img width="678" height="700" src="./media/02-Ornaments/Elephant-facing-left.webp" alt="" draggable="false" /></div>
+        <div id="ryGateCard" class="royale-card">
+          <div class="royale-card__border royale-card__border--top" aria-hidden="true"></div>
+          <div class="royale-card__border royale-card__border--bottom" aria-hidden="true"></div>
+          <div class="royale-card__motif" aria-hidden="true"></div>
+          <div class="royale-card__inner">
+            <img class="royale-card__symbol" width="490" height="700" src="./media/02-Ornaments/Ganesha-line-art.webp" alt="Lord Ganesha" />
+            <p id="ryInvocation" class="royale-card__mantra" lang="sa">श्री गणेशाय नमः</p>
+            <p id="ryIntroNote" class="royale-card__note">
+              we cordially invite you to grace the auspicious occasion of the marriage of…
+            </p>
+            <div class="royale-card__cue ry-plaque">
+              <img class="ry-plaque__img" width="760" height="207" src="./media/04-Frames-scrolls-and-blank-labels/Blank-peach-cover-plaque.webp" alt="" aria-hidden="true" />
+              <span class="ry-plaque__label">Tap to open</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="ryMain" class="royale-main" inert>
+      <section class="royale-hero" aria-label="The couple">
+        <div class="royale-hero__frame">
+          <picture class="hero-picture">
+            <img class="royale-hero__bg" width="512" height="1024" src="./media/scenes/mandap-portrait.webp" alt="A flower-covered mandap above the lotus pool in a palace courtyard" fetchpriority="high" />
+          </picture>
+          <button id="rySky" class="ry-sky-target" type="button" aria-label="Call the birds to this spot in the sky. Use the arrow keys to move them."></button>
+          <canvas id="ryBirdLayer" class="ry-bird-layer" aria-hidden="true"></canvas>
+          <div class="petal-drift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h1 id="ryCouple" tabindex="-1" class="royale-couple">
+            <span id="ryBrideName" class="royale-couple__name">Ankita</span>
+            <span class="royale-couple__amp">and</span>
+            <span id="ryGroomName" class="royale-couple__name">Kaushik</span>
+          </h1>
+          <a class="scroll-cue" href="#secFamilies" aria-label="Scroll down to families">
+            <span>Scroll down</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" />
+            </svg>
+          </a>
+        </div>
+      </section>
+      <section id="secFamilies" class="royale-scrolls royale-families" aria-label="The families">
+        <article id="ryGroomCard" class="royale-scroll">
+          <img class="royale-scroll__rod royale-scroll__rod--top" width="780" height="72" src="./media/05-Hanging-hardware-and-icons/Single-gold-scroll-roller.webp" alt="" aria-hidden="true" />
+          <span class="scroll-center" aria-hidden="true"></span>
+          <button class="scroll-replay" type="button" aria-label="Replay groom’s family scroll" title="Unroll again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a7 7 0 1 1-1 7M6 3v5h5"/></svg><span>Replay</span></button>
+          <img class="scroll-bloom" width="700" height="436" src="./media/02-Ornaments/Burgundy-lotus-crest.webp" alt="" loading="lazy" /><div class="royale-scroll__stage">
+            <div class="royale-scroll__sheet">
+              <div class="royale-scroll__body">
+                <h2 id="ryGroomCardName" class="royale-scroll__name">Chi. Kaushik Sharma</h2>
+                <p id="ryGroomRelLabel" class="royale-scroll__rel">Son of</p>
+                <p class="royale-scroll__elders">
+                  <span id="ryGroomParentA" class="royale-scroll__elder">Shri Ramesh Chandra Sharma</span>
+                  <span class="royale-scroll__amp">&amp;</span>
+                  <span id="ryGroomParentB" class="royale-scroll__elder">Smt. Sunita Sharma</span>
+                </p>
+                <p id="ryGroomGrandLabel" class="royale-scroll__rel">Grandson of</p>
+                <p class="royale-scroll__elders">
+                  <span id="ryGroomGrandA" class="royale-scroll__elder">Late Shri Pandit Brij Mohan Sharma</span>
+                  <span class="royale-scroll__amp">&amp;</span>
+                  <span id="ryGroomGrandB" class="royale-scroll__elder">Late Smt. Kamla Devi Sharma</span>
+                </p>
+                <img class="scroll-flourish" width="700" height="142" src="./media/02-Ornaments/Gold-scroll-lotus-flourish.webp" alt="" loading="lazy" />
+              </div>
+            </div>
+          </div>
+          <img class="royale-scroll__rod royale-scroll__rod--bottom" width="780" height="72" src="./media/05-Hanging-hardware-and-icons/Single-gold-scroll-roller.webp" alt="" aria-hidden="true" />
+        </article>
+
+        <article id="ryBrideCard" class="royale-scroll">
+          <img class="royale-scroll__rod royale-scroll__rod--top" width="780" height="72" src="./media/05-Hanging-hardware-and-icons/Single-gold-scroll-roller.webp" alt="" aria-hidden="true" />
+          <span class="scroll-center" aria-hidden="true"></span>
+          <button class="scroll-replay" type="button" aria-label="Replay bride’s family scroll" title="Unroll again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a7 7 0 1 1-1 7M6 3v5h5"/></svg><span>Replay</span></button>
+          <img class="scroll-bloom" width="700" height="436" src="./media/02-Ornaments/Burgundy-lotus-crest.webp" alt="" loading="lazy" /><div class="royale-scroll__stage">
+            <div class="royale-scroll__sheet">
+              <div class="royale-scroll__body">
+                <h2 id="ryBrideCardName" class="royale-scroll__name">Kum. Ankita Verma</h2>
+                <p id="ryBrideRelLabel" class="royale-scroll__rel">Daughter of</p>
+                <p class="royale-scroll__elders">
+                  <span id="ryBrideParentA" class="royale-scroll__elder">Shri Rajesh Kumar Verma</span>
+                  <span class="royale-scroll__amp">&amp;</span>
+                  <span id="ryBrideParentB" class="royale-scroll__elder">Smt. Meera Verma</span>
+                </p>
+                <p id="ryBrideGrandLabel" class="royale-scroll__rel">Granddaughter of</p>
+                <p class="royale-scroll__elders">
+                  <span id="ryBrideGrandA" class="royale-scroll__elder">Late Shri Hari Prasad Verma</span>
+                  <span class="royale-scroll__amp">&amp;</span>
+                  <span id="ryBrideGrandB" class="royale-scroll__elder">Late Smt. Shanti Devi Verma</span>
+                </p>
+                <img class="scroll-flourish" width="700" height="142" src="./media/02-Ornaments/Gold-scroll-lotus-flourish.webp" alt="" loading="lazy" />
+              </div>
+            </div>
+          </div>
+          <img class="royale-scroll__rod royale-scroll__rod--bottom" width="780" height="72" src="./media/05-Hanging-hardware-and-icons/Single-gold-scroll-roller.webp" alt="" aria-hidden="true" />
+        </article>
+      </section>
+      <section class="royale-gallery" aria-label="Our story in pictures">
+        <div class="royale-gallery__backdrop" aria-hidden="true"></div>
+
+        <div id="ryGalleryViewport" tabindex="0" aria-label="Swipe or use the arrow keys to browse the hanging frames" class="royale-gallery__scroll">
+          <div id="ryGalleryTrack" class="royale-gallery__track">
+            <div class="royale-gallery__rail" aria-hidden="true"></div>
+
+            <figure class="gframe gframe--portrait" style="--hang:118px" data-phase="0.2">
+              <div class="gframe__suspension">
+              <div class="gframe__cord" aria-hidden="true">
+                <img width="500" height="303" src="./media/05-Hanging-hardware-and-icons/Frame-hanging-cord.webp" alt="" />
+              </div>
+              <div class="gframe__body">
+                <img loading="lazy" class="gframe__frame-img" width="885" height="1200" src="./media/04-Frames-scrolls-and-blank-labels/Sage-portrait-photo-frame.webp" alt="" aria-hidden="true" />
+                <div class="gframe__photo-slot" title="Click to preview a photo">
+                  <span class="gframe__placeholder">Your photo here</span>
+                  <input class="gframe__file" type="file" accept="image/*" aria-label="Upload photo for #howitstarted" />
+                </div>
+                <figcaption class="gframe__caption">#howitstarted</figcaption>
+              </div>
+              </div>
+            </figure>
+
+            <figure class="gframe gframe--landscape" style="--hang:150px" data-phase="1.1">
+              <div class="gframe__suspension">
+              <div class="gframe__cord" aria-hidden="true">
+                <img width="500" height="303" src="./media/05-Hanging-hardware-and-icons/Frame-hanging-cord.webp" alt="" />
+              </div>
+              <div class="gframe__body">
+                <img loading="lazy" class="gframe__frame-img" width="1200" height="1064" src="./media/04-Frames-scrolls-and-blank-labels/Sage-landscape-photo-frame.webp" alt="" aria-hidden="true" />
+                <div class="gframe__photo-slot" title="Click to preview a photo">
+                  <span class="gframe__placeholder">Your photo here</span>
+                  <input class="gframe__file" type="file" accept="image/*" aria-label="Upload photo for #adventures" />
+                </div>
+                <figcaption class="gframe__caption">#adventures</figcaption>
+              </div>
+              </div>
+            </figure>
+
+            <figure class="gframe gframe--story" style="--hang:86px" data-phase="2.0">
+              <div class="gframe__suspension">
+              <div class="gframe__cord" aria-hidden="true">
+                <img width="500" height="303" src="./media/05-Hanging-hardware-and-icons/Frame-hanging-cord.webp" alt="" />
+              </div>
+              <div class="gframe__body">
+                <img loading="lazy" class="gframe__frame-img" width="863" height="1200" src="./media/04-Frames-scrolls-and-blank-labels/Sage-story-frame.webp" alt="" aria-hidden="true" />
+                <blockquote class="gframe__story">
+                  Some stories begin with grand gestures. Ours started with a simple conversation.
+                </blockquote>
+              </div>
+              </div>
+            </figure>
+
+            <figure class="gframe gframe--portrait" style="--hang:132px" data-phase="2.8">
+              <div class="gframe__suspension">
+              <div class="gframe__cord" aria-hidden="true">
+                <img width="500" height="303" src="./media/05-Hanging-hardware-and-icons/Frame-hanging-cord.webp" alt="" />
+              </div>
+              <div class="gframe__body">
+                <img loading="lazy" class="gframe__frame-img" width="885" height="1200" src="./media/04-Frames-scrolls-and-blank-labels/Sage-portrait-photo-frame.webp" alt="" aria-hidden="true" />
+                <div class="gframe__photo-slot" title="Click to preview a photo">
+                  <span class="gframe__placeholder">Your photo here</span>
+                  <input class="gframe__file" type="file" accept="image/*" aria-label="Upload photo for #thelittlethings" />
+                </div>
+                <figcaption class="gframe__caption">#thelittlethings</figcaption>
+              </div>
+              </div>
+            </figure>
+
+            <figure class="gframe gframe--landscape" style="--hang:100px" data-phase="3.6">
+              <div class="gframe__suspension">
+              <div class="gframe__cord" aria-hidden="true">
+                <img width="500" height="303" src="./media/05-Hanging-hardware-and-icons/Frame-hanging-cord.webp" alt="" />
+              </div>
+              <div class="gframe__body">
+                <img loading="lazy" class="gframe__frame-img" width="1200" height="1064" src="./media/04-Frames-scrolls-and-blank-labels/Sage-landscape-photo-frame.webp" alt="" aria-hidden="true" />
+                <div class="gframe__photo-slot" title="Click to preview a photo">
+                  <span class="gframe__placeholder">Your photo here</span>
+                  <input class="gframe__file" type="file" accept="image/*" aria-label="Upload photo for #everyday" />
+                </div>
+                <figcaption class="gframe__caption">#everyday</figcaption>
+              </div>
+              </div>
+            </figure>
+
+            <figure class="gframe gframe--story" style="--hang:120px" data-phase="4.3">
+              <div class="gframe__suspension">
+              <div class="gframe__cord" aria-hidden="true">
+                <img width="500" height="303" src="./media/05-Hanging-hardware-and-icons/Frame-hanging-cord.webp" alt="" />
+              </div>
+              <div class="gframe__body">
+                <img loading="lazy" class="gframe__frame-img" width="863" height="1200" src="./media/04-Frames-scrolls-and-blank-labels/Sage-story-frame.webp" alt="" aria-hidden="true" />
+                <blockquote class="gframe__story">
+                  Friendship grew into something more, and we realized life's best moments were the ones we shared together.
+                </blockquote>
+              </div>
+              </div>
+            </figure>
+
+            <figure class="gframe gframe--portrait" style="--hang:150px" data-phase="5.1">
+              <div class="gframe__suspension">
+              <div class="gframe__cord" aria-hidden="true">
+                <img width="500" height="303" src="./media/05-Hanging-hardware-and-icons/Frame-hanging-cord.webp" alt="" />
+              </div>
+              <div class="gframe__body">
+                <img loading="lazy" class="gframe__frame-img" width="885" height="1200" src="./media/04-Frames-scrolls-and-blank-labels/Sage-portrait-photo-frame.webp" alt="" aria-hidden="true" />
+                <div class="gframe__photo-slot" title="Click to preview a photo">
+                  <span class="gframe__placeholder">Your photo here</span>
+                  <input class="gframe__file" type="file" accept="image/*" aria-label="Upload photo for #foreverbegins" />
+                </div>
+                <figcaption class="gframe__caption">#foreverbegins</figcaption>
+              </div>
+              </div>
+            </figure>
+
+            <figure class="gframe gframe--landscape" style="--hang:92px" data-phase="5.9">
+              <div class="gframe__suspension">
+              <div class="gframe__cord" aria-hidden="true">
+                <img width="500" height="303" src="./media/05-Hanging-hardware-and-icons/Frame-hanging-cord.webp" alt="" />
+              </div>
+              <div class="gframe__body">
+                <img loading="lazy" class="gframe__frame-img" width="1200" height="1064" src="./media/04-Frames-scrolls-and-blank-labels/Sage-landscape-photo-frame.webp" alt="" aria-hidden="true" />
+                <div class="gframe__photo-slot" title="Click to preview a photo">
+                  <span class="gframe__placeholder">Your photo here</span>
+                  <input class="gframe__file" type="file" accept="image/*" aria-label="Upload photo for #usforever" />
+                </div>
+                <figcaption class="gframe__caption">#usforever</figcaption>
+              </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="gallery-controls">
+          <span aria-hidden="true">Swipe</span>
+          <button id="ryGalleryPlay" class="gallery-play" type="button" aria-label="Pause gallery motion" aria-controls="ryGalleryViewport"></button>
+        </div>
+      </section>
+      <section id="ryDateReveal" class="royale-date" aria-label="The date">
+        <div class="royale-date__stage">
+          <img class="royale-date__lotus" width="700" height="436" src="./media/02-Ornaments/Burgundy-lotus-crest.webp" alt="" aria-hidden="true" />
+          <div id="ryConfettiLayer" class="royale-date__confetti" aria-hidden="true"></div>
+
+          <div class="royale-date__plaques" role="group" aria-label="Wedding date">
+            <div class="ry-date-plaque" data-slot="day">
+              <img class="ry-date-plaque__tile" width="760" height="537" src="./media/04-Frames-scrolls-and-blank-labels/Blank-day-tile.webp" alt="" aria-hidden="true" />
+              <div class="royale-date__cap">DATE</div>
+              <div class="royale-date__window">
+                <div class="royale-date__strip" aria-hidden="true">
+                  <span class="royale-date__cell"></span>
+                  <span class="royale-date__cell">12</span>
+                  <span class="royale-date__cell">14</span>
+                  <span class="royale-date__cell">16</span>
+                  <span class="royale-date__cell">17</span>
+                  <span class="royale-date__cell">18</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ry-date-plaque" data-slot="month">
+              <img class="ry-date-plaque__tile" width="760" height="537" src="./media/04-Frames-scrolls-and-blank-labels/Blank-month-tile.webp" alt="" aria-hidden="true" />
+              <div class="royale-date__cap">MONTH</div>
+              <div class="royale-date__window">
+                <div class="royale-date__strip" aria-hidden="true">
+                  <span class="royale-date__cell"></span>
+                  <span class="royale-date__cell">AUG</span>
+                  <span class="royale-date__cell">SEP</span>
+                  <span class="royale-date__cell">OCT</span>
+                  <span class="royale-date__cell">NOV</span>
+                  <span class="royale-date__cell">DEC</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ry-date-plaque" data-slot="year">
+              <img class="ry-date-plaque__tile" width="760" height="534" src="./media/04-Frames-scrolls-and-blank-labels/Blank-year-tile.webp" alt="" aria-hidden="true" />
+              <div class="royale-date__cap">YEAR</div>
+              <div class="royale-date__window">
+                <div class="royale-date__strip" aria-hidden="true">
+                  <span class="royale-date__cell"></span>
+                  <span class="royale-date__cell">2022</span>
+                  <span class="royale-date__cell">2023</span>
+                  <span class="royale-date__cell">2024</span>
+                  <span class="royale-date__cell">2025</span>
+                  <span class="royale-date__cell">2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="royale-date__elephant royale-date__elephant--left" aria-hidden="true">
+            <span class="royale-date__elephant-patch"></span>
+            <img width="675" height="700" src="./media/02-Ornaments/Elephant-facing-right.webp" alt="" />
+          </div>
+          <div class="royale-date__elephant royale-date__elephant--right" aria-hidden="true">
+            <span class="royale-date__elephant-patch"></span>
+            <img width="678" height="700" src="./media/02-Ornaments/Elephant-facing-left.webp" alt="" />
+          </div>
+
+          <div class="royale-date__action">
+            <button id="ryRevealBtn" class="ry-plaque ry-plaque--date" type="button">
+              <img class="ry-plaque__img" width="760" height="200" src="./media/04-Frames-scrolls-and-blank-labels/Blank-peach-date-plaque.webp" alt="" aria-hidden="true" />
+              <span class="ry-plaque__label">Reveal the Date</span>
+            </button>
+            <p id="ryRevealAfter" role="status" class="royale-date__after" aria-hidden="true">Save the Date</p>
+          </div>
+        </div>
+      </section>
+      <section class="royale-ceremonies" aria-label="Ceremonies">
+        <img class="ryc-corner ryc-corner--left" width="700" height="658" src="./media/02-Ornaments/Floral-corner-left.webp" alt="" aria-hidden="true" />
+        <img class="ryc-corner ryc-corner--right" width="700" height="660" src="./media/02-Ornaments/Floral-corner-right.webp" alt="" aria-hidden="true" />
+
+        <h2 class="ryc-title">Ceremonies</h2>
+
+        <div class="ryc-grid">
+          <article class="ryc-card" style="--i:0">
+            <img class="ryc-card__bg" width="823" height="1200" src="./media/04-Frames-scrolls-and-blank-labels/Blank-mint-pointed-arch.webp" alt="" loading="lazy" />
+            <img class="ryc-card__art" width="1000" height="963" src="./media/03-Ceremonies/Ring-ceremony-illustration.webp" alt="" loading="lazy" />
+            <div class="ryc-card__content">
+              <h3 class="ryc-card__name">Ring Ceremony</h3>
+              <div class="ryc-card__venue-row">
+                <p class="ryc-card__venue">Sharma Residence, Jaipur</p>
+                <a class="ryc-card__map" href="https://www.google.com/maps/search/?api=1&amp;query=Sharma%20Residence%2C%20Jaipur" target="_blank" rel="noopener noreferrer" aria-label="Ring Ceremony venue on the map">
+                  <img width="437" height="566" src="./media/05-Hanging-hardware-and-icons/Location-pin-icon.webp" alt="" aria-hidden="true" />
+                </a>
+              </div>
+              <div class="ryc-card__meta">
+                <span class="ryc-card__date">Wed, 16 Dec 2026</span>
+                <span class="ryc-card__time">7:00 PM</span>
+              </div>
+            </div>
+          </article>
+          <img class="ryc-divider" width="1080" height="153" src="./media/02-Ornaments/Ruby-ceremony-divider.webp" alt="" aria-hidden="true" />
+
+          <article class="ryc-card" style="--i:1">
+            <img class="ryc-card__bg" width="823" height="1200" src="./media/04-Frames-scrolls-and-blank-labels/Blank-mint-pointed-arch.webp" alt="" loading="lazy" />
+            <img class="ryc-card__art" width="991" height="1000" src="./media/03-Ceremonies/Mehendi-illustration.webp" alt="" loading="lazy" />
+            <div class="ryc-card__content">
+              <h3 class="ryc-card__name">Mehendi</h3>
+              <div class="ryc-card__venue-row">
+                <p class="ryc-card__venue">Sharma Residence, Jaipur</p>
+                <a class="ryc-card__map" href="https://www.google.com/maps/search/?api=1&amp;query=Sharma%20Residence%2C%20Jaipur" target="_blank" rel="noopener noreferrer" aria-label="Mehendi venue on the map">
+                  <img width="437" height="566" src="./media/05-Hanging-hardware-and-icons/Location-pin-icon.webp" alt="" aria-hidden="true" />
+                </a>
+              </div>
+              <div class="ryc-card__meta">
+                <span class="ryc-card__date">Thu, 17 Dec 2026</span>
+                <span class="ryc-card__time">11:00 AM</span>
+              </div>
+            </div>
+          </article>
+          <img class="ryc-divider" width="1080" height="153" src="./media/02-Ornaments/Ruby-ceremony-divider.webp" alt="" aria-hidden="true" />
+
+          <article class="ryc-card" style="--i:2">
+            <img class="ryc-card__bg" width="823" height="1200" src="./media/04-Frames-scrolls-and-blank-labels/Blank-mint-pointed-arch.webp" alt="" loading="lazy" />
+            <img class="ryc-card__art" width="1000" height="988" src="./media/03-Ceremonies/Haldi-illustration.webp" alt="" loading="lazy" />
+            <div class="ryc-card__content">
+              <h3 class="ryc-card__name">Haldi</h3>
+              <div class="ryc-card__venue-row">
+                <p class="ryc-card__venue">Sharma Residence, Jaipur</p>
+                <a class="ryc-card__map" href="https://www.google.com/maps/search/?api=1&amp;query=Sharma%20Residence%2C%20Jaipur" target="_blank" rel="noopener noreferrer" aria-label="Haldi venue on the map">
+                  <img width="437" height="566" src="./media/05-Hanging-hardware-and-icons/Location-pin-icon.webp" alt="" aria-hidden="true" />
+                </a>
+              </div>
+              <div class="ryc-card__meta">
+                <span class="ryc-card__date">Thu, 17 Dec 2026</span>
+                <span class="ryc-card__time">4:00 PM</span>
+              </div>
+            </div>
+          </article>
+          <img class="ryc-divider" width="1080" height="153" src="./media/02-Ornaments/Ruby-ceremony-divider.webp" alt="" aria-hidden="true" />
+
+          <article class="ryc-card" style="--i:3">
+            <img class="ryc-card__bg" width="823" height="1200" src="./media/04-Frames-scrolls-and-blank-labels/Blank-mint-pointed-arch.webp" alt="" loading="lazy" />
+            <img class="ryc-card__art" width="1000" height="998" src="./media/03-Ceremonies/Sangeet-illustration.webp" alt="" loading="lazy" />
+            <div class="ryc-card__content">
+              <h3 class="ryc-card__name">Sangeet</h3>
+              <div class="ryc-card__venue-row">
+                <p class="ryc-card__venue">Sharma Residence, Jaipur</p>
+                <a class="ryc-card__map" href="https://www.google.com/maps/search/?api=1&amp;query=Sharma%20Residence%2C%20Jaipur" target="_blank" rel="noopener noreferrer" aria-label="Sangeet venue on the map">
+                  <img width="437" height="566" src="./media/05-Hanging-hardware-and-icons/Location-pin-icon.webp" alt="" aria-hidden="true" />
+                </a>
+              </div>
+              <div class="ryc-card__meta">
+                <span class="ryc-card__date">Thu, 17 Dec 2026</span>
+                <span class="ryc-card__time">7:30 PM</span>
+              </div>
+            </div>
+          </article>
+          <img class="ryc-divider" width="1080" height="153" src="./media/02-Ornaments/Ruby-ceremony-divider.webp" alt="" aria-hidden="true" />
+
+          <article class="ryc-card" style="--i:4">
+            <img class="ryc-card__bg" width="823" height="1200" src="./media/04-Frames-scrolls-and-blank-labels/Blank-mint-pointed-arch.webp" alt="" loading="lazy" />
+            <img class="ryc-card__art" width="938" height="1000" src="./media/03-Ceremonies/Vivaah-illustration.webp" alt="" loading="lazy" />
+            <div class="ryc-card__content">
+              <h3 class="ryc-card__name">Vivaah</h3>
+              <div class="ryc-card__venue-row">
+                <p class="ryc-card__venue">Sharma Residence, Jaipur</p>
+                <a class="ryc-card__map" href="https://www.google.com/maps/search/?api=1&amp;query=Sharma%20Residence%2C%20Jaipur" target="_blank" rel="noopener noreferrer" aria-label="Vivaah venue on the map">
+                  <img width="437" height="566" src="./media/05-Hanging-hardware-and-icons/Location-pin-icon.webp" alt="" aria-hidden="true" />
+                </a>
+              </div>
+              <div class="ryc-card__meta">
+                <span class="ryc-card__date">Fri, 18 Dec 2026</span>
+                <span class="ryc-card__time">8:00 PM</span>
+              </div>
+            </div>
+          </article>
+          <img class="ryc-divider" width="1080" height="153" src="./media/02-Ornaments/Ruby-ceremony-divider.webp" alt="" aria-hidden="true" />
+
+          <article class="ryc-card" style="--i:5">
+            <img class="ryc-card__bg" width="823" height="1200" src="./media/04-Frames-scrolls-and-blank-labels/Blank-mint-pointed-arch.webp" alt="" loading="lazy" />
+            <img class="ryc-card__art" width="853" height="1000" src="./media/03-Ceremonies/Reception-illustration.webp" alt="" loading="lazy" />
+            <div class="ryc-card__content">
+              <h3 class="ryc-card__name">Reception</h3>
+              <div class="ryc-card__venue-row">
+                <p class="ryc-card__venue">Sharma Residence, Jaipur</p>
+                <a class="ryc-card__map" href="https://www.google.com/maps/search/?api=1&amp;query=Sharma%20Residence%2C%20Jaipur" target="_blank" rel="noopener noreferrer" aria-label="Reception venue on the map">
+                  <img width="437" height="566" src="./media/05-Hanging-hardware-and-icons/Location-pin-icon.webp" alt="" aria-hidden="true" />
+                </a>
+              </div>
+              <div class="ryc-card__meta">
+                <span class="ryc-card__date">Sat, 19 Dec 2026</span>
+                <span class="ryc-card__time">8:00 PM</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="royale-scrolls royale-closing" aria-label="Compliments and a note">
+        <article id="ryComplimentCard" class="royale-scroll">
+          <img class="royale-scroll__rod royale-scroll__rod--top" width="780" height="72" src="./media/05-Hanging-hardware-and-icons/Single-gold-scroll-roller.webp" alt="" aria-hidden="true" />
+          <span class="scroll-center" aria-hidden="true"></span>
+          <button class="scroll-replay" type="button" aria-label="Replay compliments scroll" title="Unroll again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a7 7 0 1 1-1 7M6 3v5h5"/></svg><span>Replay</span></button>
+          <img class="scroll-bloom" width="700" height="436" src="./media/02-Ornaments/Burgundy-lotus-crest.webp" alt="" loading="lazy" /><div class="royale-scroll__stage">
+            <div class="royale-scroll__sheet">
+              <div class="royale-scroll__body">
+                <h2 id="ryComplimentLead" class="royale-scroll__name">With Best Compliments From:</h2>
+                <div id="ryComplimentLines" class="royale-scroll__compliments">
+                  <p class="royale-scroll__line">Shri Suresh Sharma &amp; Family (Chacha-Chachi)</p>
+                  <p class="royale-scroll__line">Shri Manoj Sharma &amp; Family (Tau-Tai)</p>
+                  <p class="royale-scroll__line">Smt. Asha Gupta &amp; Family (Bua)</p>
+                  <p class="royale-scroll__line">Shri Rajendra Mehta &amp; Family (Mama-Mami)</p>
+                </div>
+                <img class="scroll-flourish" width="700" height="142" src="./media/02-Ornaments/Gold-scroll-lotus-flourish.webp" alt="" loading="lazy" />
+              </div>
+            </div>
+          </div>
+          <img class="royale-scroll__rod royale-scroll__rod--bottom" width="780" height="72" src="./media/05-Hanging-hardware-and-icons/Single-gold-scroll-roller.webp" alt="" aria-hidden="true" />
+        </article>
+
+        <article id="ryNoteCard" class="royale-scroll">
+          <img class="royale-scroll__rod royale-scroll__rod--top" width="780" height="72" src="./media/05-Hanging-hardware-and-icons/Single-gold-scroll-roller.webp" alt="" aria-hidden="true" />
+          <span class="scroll-center" aria-hidden="true"></span>
+          <button class="scroll-replay" type="button" aria-label="Replay A Note From Us" title="Unroll again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a7 7 0 1 1-1 7M6 3v5h5"/></svg><span>Replay</span></button>
+          <img class="scroll-bloom" width="700" height="436" src="./media/02-Ornaments/Burgundy-lotus-crest.webp" alt="" loading="lazy" /><div class="royale-scroll__stage">
+            <div class="royale-scroll__sheet">
+              <div class="royale-scroll__body">
+                <h2 id="ryNoteLead" class="royale-scroll__name">A Note From Us</h2>
+                <p id="ryNoteText" class="royale-scroll__note">
+                  We can’t wait to celebrate this special day with you. Thank you for being part of our journey.
+                </p>
+                <img class="scroll-flourish" width="700" height="142" src="./media/02-Ornaments/Gold-scroll-lotus-flourish.webp" alt="" loading="lazy" />
+              </div>
+            </div>
+          </div>
+          <img class="royale-scroll__rod royale-scroll__rod--bottom" width="780" height="72" src="./media/05-Hanging-hardware-and-icons/Single-gold-scroll-roller.webp" alt="" aria-hidden="true" />
+        </article>
+      </section>
+      <section class="royale-social" aria-label="Follow the couple, the venues, and the dates">
+        <div class="socials">
+          <button id="ryIgBtn" class="royale-social__btn" type="button" aria-label="Instagram">
+            <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+              <g fill="currentColor">
+                <path d="M22 68 C14 55 15 39 22 25 C20 39 21 53 26 65 Z"/>
+                <path d="M74 68 C82 55 81 39 74 25 C76 39 75 53 70 65 Z"/>
+                <ellipse cx="16" cy="48" rx="4.5" ry="2.2" transform="rotate(-35 16 48)"/>
+                <ellipse cx="17" cy="36" rx="4.2" ry="2" transform="rotate(-15 17 36)"/>
+                <ellipse cx="80" cy="48" rx="4.5" ry="2.2" transform="rotate(35 80 48)"/>
+                <ellipse cx="79" cy="36" rx="4.2" ry="2" transform="rotate(15 79 36)"/>
+                <circle cx="24" cy="23" r="3.2"/><circle cx="72" cy="23" r="3.2"/>
+                <path d="M48 64 C52 71 52 80 48 85 C44 80 44 71 48 64 Z"/>
+                <path d="M43 68 C36 72 34 80 44 84 Z"/>
+                <path d="M53 68 C60 72 62 80 52 84 Z"/>
+                <path d="M38 74 C31 75 30 82 39 84 Z"/>
+                <path d="M58 74 C65 75 66 82 57 84 Z"/>
+              </g>
+              <rect x="31" y="27" width="34" height="34" rx="9" fill="none" stroke="currentColor" stroke-width="3.8"/>
+              <circle cx="48" cy="44" r="8" fill="none" stroke="currentColor" stroke-width="3.6"/>
+              <circle cx="57" cy="34" r="2.4" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <button id="ryLocBtn" class="royale-social__btn" type="button" aria-label="Ceremony locations">
+            <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+              <g fill="currentColor">
+                <path d="M22 68 C14 55 15 39 22 25 C20 39 21 53 26 65 Z"/>
+                <path d="M74 68 C82 55 81 39 74 25 C76 39 75 53 70 65 Z"/>
+                <ellipse cx="16" cy="48" rx="4.5" ry="2.2" transform="rotate(-35 16 48)"/>
+                <ellipse cx="17" cy="36" rx="4.2" ry="2" transform="rotate(-15 17 36)"/>
+                <ellipse cx="80" cy="48" rx="4.5" ry="2.2" transform="rotate(35 80 48)"/>
+                <ellipse cx="79" cy="36" rx="4.2" ry="2" transform="rotate(15 79 36)"/>
+                <circle cx="24" cy="23" r="3.2"/><circle cx="72" cy="23" r="3.2"/>
+                <path d="M48 64 C52 71 52 80 48 85 C44 80 44 71 48 64 Z"/>
+                <path d="M43 68 C36 72 34 80 44 84 Z"/>
+                <path d="M53 68 C60 72 62 80 52 84 Z"/>
+                <path d="M38 74 C31 75 30 82 39 84 Z"/>
+                <path d="M58 74 C65 75 66 82 57 84 Z"/>
+              </g>
+              <path d="M48 22 C38 22 31 30 31 39 C31 51 48 64 48 64 C48 64 65 51 65 39 C65 30 58 22 48 22 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+              <circle cx="48" cy="39" r="6" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <button id="ryCalBtn" class="royale-social__btn" type="button" aria-label="Add ceremonies to calendar">
+            <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+              <g fill="currentColor">
+                <path d="M22 68 C14 55 15 39 22 25 C20 39 21 53 26 65 Z"/>
+                <path d="M74 68 C82 55 81 39 74 25 C76 39 75 53 70 65 Z"/>
+                <ellipse cx="16" cy="48" rx="4.5" ry="2.2" transform="rotate(-35 16 48)"/>
+                <ellipse cx="17" cy="36" rx="4.2" ry="2" transform="rotate(-15 17 36)"/>
+                <ellipse cx="80" cy="48" rx="4.5" ry="2.2" transform="rotate(35 80 48)"/>
+                <ellipse cx="79" cy="36" rx="4.2" ry="2" transform="rotate(15 79 36)"/>
+                <circle cx="24" cy="23" r="3.2"/><circle cx="72" cy="23" r="3.2"/>
+                <path d="M48 64 C52 71 52 80 48 85 C44 80 44 71 48 64 Z"/>
+                <path d="M43 68 C36 72 34 80 44 84 Z"/>
+                <path d="M53 68 C60 72 62 80 52 84 Z"/>
+                <path d="M38 74 C31 75 30 82 39 84 Z"/>
+                <path d="M58 74 C65 75 66 82 57 84 Z"/>
+              </g>
+              <rect x="30" y="29" width="36" height="32" rx="5" fill="none" stroke="currentColor" stroke-width="3.6"/>
+              <line x1="30" y1="39" x2="66" y2="39" stroke="currentColor" stroke-width="3.2"/>
+              <line x1="39" y1="24" x2="39" y2="32" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+              <line x1="57" y1="24" x2="57" y2="32" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+              <circle cx="40" cy="47" r="2.3" fill="currentColor"/><circle cx="48" cy="47" r="2.3" fill="currentColor"/><circle cx="56" cy="47" r="2.3" fill="currentColor"/>
+              <circle cx="40" cy="55" r="2.3" fill="currentColor"/><circle cx="48" cy="55" r="2.3" fill="currentColor"/><circle cx="56" cy="55" r="2.3" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+      <section class="royale-outro" aria-label="Closing message">
+        <div class="royale-outro__image" aria-hidden="true"></div>
+        <div class="royale-outro__easel">
+          <img loading="lazy" class="royale-outro__easel-img" width="491" height="1200" src="./media/04-Frames-scrolls-and-blank-labels/Gold-easel-with-blank-sign.webp" alt="" aria-hidden="true" />
+          <div class="royale-outro__board">
+            <p class="royale-outro__line">Your Presence Means the World to Us</p>
+          </div>
+        </div>
+      </section>
+      <section id="balcony-rsvp" class="brsvp-wrap" aria-label="RSVP">
+        <form id="brsvpForm" class="brsvp" novalidate>
+          <header class="brsvp__head">
+            <div class="brsvp__title-row">
+              <svg class="brsvp__flourish" viewBox="0 0 48 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <path d="M2 6 Q14 2 24 6 T46 6" />
+              </svg>
+              <h2 class="brsvp__title">Your Presence Matters</h2>
+              <svg class="brsvp__flourish" viewBox="0 0 48 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <path d="M2 6 Q14 10 24 6 T46 6" />
+              </svg>
+            </div>
+            <p class="brsvp__lead">Let us know so we can make the arrangements just right.</p>
+            <svg class="brsvp__heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </header>
+
+          <div class="brsvp-identity">
+            <div class="brsvp-row">
+              <img class="brsvp-icon" width="496" height="500" src="./media/05-Hanging-hardware-and-icons/Guest-icon.webp" alt="" aria-hidden="true" />
+              <input id="brsvpName" class="brsvp-input" type="text" placeholder="Your name" required />
+            </div>
+
+            <div class="brsvp-row">
+              <img class="brsvp-icon" width="492" height="500" src="./media/05-Hanging-hardware-and-icons/Phone-icon.webp" alt="" aria-hidden="true" />
+              <input id="brsvpPhone" class="brsvp-input" type="tel" inputmode="numeric" maxlength="14" placeholder="10-digit mobile number" required />
+            </div>
+            <p class="brsvp-hint">Download your reply and share it with the hosts.</p>
+          </div>
+
+          <div class="brsvp-headcount">
+            <p class="brsvp-headcount__label">How many of you are coming?</p>
+            <div class="brsvp-stepper">
+              <button id="brsvpDec" class="brsvp-step-btn" type="button" aria-label="Decrease guest count">−</button>
+              <span id="brsvpCount" class="brsvp-step-val" aria-live="polite">1</span>
+              <button id="brsvpInc" class="brsvp-step-btn" type="button" aria-label="Increase guest count">+</button>
+            </div>
+            <p class="brsvp-headcount__hint">Counts for every event you say Yes or Maybe to, below. Up to 10 people.</p>
+          </div>
+
+          <hr class="brsvp__rule" />
+
+          <div class="brsvp-schedule">
+            <div class="brsvp-sched-head">
+              <img class="brsvp-icon" width="496" height="500" src="./media/05-Hanging-hardware-and-icons/Calendar-icon.webp" alt="" aria-hidden="true" />
+              <div>
+                <h3 class="brsvp-sched-head__title">Event Schedule</h3>
+                <p class="brsvp-sched-head__sub">Let us know which events you’ll be joining.</p>
+              </div>
+            </div>
+
+            <div class="brsvp-events">
+              <div class="brsvp-event">
+                <span class="brsvp-event__name">Mehendi</span>
+                <div class="brsvp-opts" role="radiogroup" aria-label="Mehendi attendance">
+                  <label class="brsvp-opt"><input type="radio" name="ev_mehendi" value="Yes" /><span>Yes</span></label>
+                  <label class="brsvp-opt"><input type="radio" name="ev_mehendi" value="Maybe" /><span>Maybe</span></label>
+                  <label class="brsvp-opt"><input type="radio" name="ev_mehendi" value="No" /><span>No</span></label>
+                </div>
+              </div>
+
+              <div class="brsvp-event">
+                <span class="brsvp-event__name">Sangeet</span>
+                <div class="brsvp-opts" role="radiogroup" aria-label="Sangeet attendance">
+                  <label class="brsvp-opt"><input type="radio" name="ev_sangeet" value="Yes" /><span>Yes</span></label>
+                  <label class="brsvp-opt"><input type="radio" name="ev_sangeet" value="Maybe" /><span>Maybe</span></label>
+                  <label class="brsvp-opt"><input type="radio" name="ev_sangeet" value="No" /><span>No</span></label>
+                </div>
+              </div>
+
+              <div class="brsvp-event">
+                <span class="brsvp-event__name">Wedding</span>
+                <div class="brsvp-opts" role="radiogroup" aria-label="Wedding attendance">
+                  <label class="brsvp-opt"><input type="radio" name="ev_wedding" value="Yes" /><span>Yes</span></label>
+                  <label class="brsvp-opt"><input type="radio" name="ev_wedding" value="Maybe" /><span>Maybe</span></label>
+                  <label class="brsvp-opt"><input type="radio" name="ev_wedding" value="No" /><span>No</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="brsvp-wish">
+            <img class="brsvp-icon" width="492" height="500" src="./media/05-Hanging-hardware-and-icons/Envelope-icon.webp" alt="" aria-hidden="true" />
+            <textarea id="brsvpWish" class="brsvp-textarea" rows="3" placeholder="Leave the couple a wish (optional)"></textarea>
+          </div>
+
+          <button class="brsvp-submit" type="submit">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span>Download RSVP</span>
+          </button>
+
+          <p id="brsvpStatus" class="brsvp__status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+    <div id="ryModal" class="ry-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ryModalTitle">
+      <div class="ry-modal__backdrop" data-close-modal></div>
+      <div class="ry-modal__dialog">
+        <button id="ryModalClose" class="ry-modal__close" type="button" aria-label="Close modal">×</button>
+        <h3 id="ryModalTitle" class="ry-modal__title"></h3>
+        <div class="ry-modal__rule" aria-hidden="true"></div>
+        <div id="ryModalBody" class="ry-modal__body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
